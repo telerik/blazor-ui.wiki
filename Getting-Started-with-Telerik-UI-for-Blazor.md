@@ -18,7 +18,7 @@ We recommend the usage of Blazor(Server-side in ASP.NET CORE) project.
 
 1) Register the components in the application. In the `_ViewImports.cshtml` add the following:
 
-``` c#
+``` cshtml
 @addTagHelper *,Kendo.Blazor
 ```
 
