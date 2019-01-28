@@ -22,10 +22,54 @@ We recommend the usage of Blazor(Server-side in ASP.NET CORE) project.
 @addTagHelper *,Kendo.Blazor
 ```
 
-2) **Telerik UI for Blazor** components use our [https://docs.telerik.com/kendo-ui/styles-and-layout/sass-themes](https://docs.telerik.com/kendo-ui/styles-and-layout/sass-themes). In index.html located in the /wwwroot folder of you application add the following, or perhaps create your own theme via [https://themebuilder.telerik.com/](https://themebuilder.telerik.com/):
+2. **Telerik UI for Blazor** components use our [Sass-Based Themes](https://docs.telerik.com/kendo-ui/styles-and-layout/sass-themes). In index.html located in the /wwwroot folder of you application add the following CDN link, or perhaps create your own theme via [Telerik Web UI Theme Builder](https://themebuilder.telerik.com/):
 
 ``` html
 <link href="//kendo.cdn.telerik.com/2019.1.115/styles/kendo.material-v2.min.css" rel="stylesheet">
+```
+
+3. **Dependency Management** (optional)
+
+In place of the CDN link you may use the [LibMan client-side dependency manager](https://docs.microsoft.com/en-us/aspnet/core/client-side/libman/?view=aspnetcore-2.2) to install the themes locally. In your application root add the following libman.json file:
+
+``` json
+{
+  "version": "1.0",
+  "defaultProvider": "unpkg",
+  "libraries": [
+    {
+      "library": "@progress/kendo-theme-default@3.0.0",
+      "destination": "wwwroot/css/kendo-default",
+      "files": [
+        "dist/all.css"
+      ]
+    },
+    {
+      "library": "@progress/kendo-theme-bootstrap@3.0.0",
+      "destination": "wwwroot/css/kendo-bootstrap",
+      "files": [
+        "dist/all.css"
+      ]
+    },
+    {
+      "library": "@progress/kendo-theme-material@2.0.0",
+      "destination": "wwwroot/css/kendo-material",
+      "files": [
+        "dist/all.css"
+      ]
+    }
+  ]
+}
+
+```
+
+Next, create a link in index.html to the theme you would like to use in your application.
+
+``` html
+<!-- Choose one below -->
+<!-- <link href="css/kendo-default/dist/all.css" rel="stylesheet" />
+<link href="css/kendo-material/dist/all.css" rel="stylesheet" /> -->
+<link href="css/kendo-bootstrap/dist/all.css" rel="stylesheet"/>
 ```
 
 ### More information and useful articles
